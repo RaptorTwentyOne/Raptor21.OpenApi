@@ -789,8 +789,11 @@ public sealed class TypeScriptClientGenerator
 
     private static string RenderTypeImports(string body, IReadOnlyCollection<string> exported)
     {
+        // Only code decides what is imported. A type named in a doc comment alone ("see ProductDto") would
+        // otherwise be imported unused and fail the consumer's noUnusedLocals / eslint no-unused-vars.
+        var code = StripComments(body);
         var referenced = exported
-            .Where(name => Regex.IsMatch(body, $@"\b{Regex.Escape(name)}\b"))
+            .Where(name => Regex.IsMatch(code, $@"\b{Regex.Escape(name)}\b"))
             .OrderBy(n => n, StringComparer.Ordinal)
             .ToList();
 
@@ -798,6 +801,13 @@ public sealed class TypeScriptClientGenerator
             ? string.Empty
             : $"import type {{ {string.Join(", ", referenced)} }} from './types';";
     }
+
+    private static readonly Regex BlockComment = new(@"/\*.*?\*/", RegexOptions.Singleline | RegexOptions.Compiled);
+    private static readonly Regex LineComment = new(@"^[ 	]*//.*$", RegexOptions.Multiline | RegexOptions.Compiled);
+
+    /// <summary>The emitted TypeScript with its comments blanked: block comments and whole-line <c>//</c> comments.</summary>
+    private static string StripComments(string source)
+        => LineComment.Replace(BlockComment.Replace(source, string.Empty), string.Empty);
 
     private string Route(string path)
     {

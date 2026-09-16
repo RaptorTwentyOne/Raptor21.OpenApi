@@ -11,7 +11,7 @@
     <PropertyGroup Label="Package">
         <Authors>RaptorTwentyOne</Authors>
         <Product>Raptor21.OpenApi</Product>
-        <VersionPrefix>0.2.0</VersionPrefix>
+        <VersionPrefix>0.2.1</VersionPrefix>
         <!-- The development version, used by a local `dotnet pack`. A release takes its version from the git
              tag instead (see .github/workflows/release.yml), so a published package always traces back to
              exactly one commit.
