@@ -2,7 +2,8 @@
   "openapi": "3.0.4",
   "info": {
     "title": "Raptor21.OpenApi.Generics.Sample",
-    "version": "1.0"
+    "version": "1.0",
+    "x-raptor21-version": "1"
   },
   "paths": {
     "/Countries": {

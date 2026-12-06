@@ -210,6 +210,10 @@ one less thing in the repository. Both work.
 | `Raptor21.OpenApi.Generics.CodeGen` | Reconstruction — reads a document and emits Refit interfaces and models with generics restored. |
 | `Raptor21.OpenApi.Generics.Cli` | `dotnet tool` front end for the generator. |
 
+From 0.3.0 the ASP.NET Core projection is built for Swashbuckle 11 and targets .NET 10 and .NET 11. A service on
+Swashbuckle 10 or on .NET 8 stays on 0.2.1: the two Swashbuckle majors are not binary compatible, and a projection
+built for one answers 500 for every document under the other.
+
 ## Metadata protocol
 
 The projection writes these vendor extensions onto the schemas it produces:
@@ -254,8 +258,8 @@ The git tag is the version. `Directory.Build.props` carries a development versio
 package traces back to exactly one commit.
 
 ```bash
-git tag v0.2.0
-git push origin v0.2.0
+git tag v0.3.0
+git push origin v0.3.0
 ```
 
 That triggers `.github/workflows/release.yml`, which builds, packs at the tagged version, pushes the

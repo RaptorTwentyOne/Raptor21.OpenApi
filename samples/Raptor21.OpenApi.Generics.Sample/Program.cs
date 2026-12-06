@@ -19,3 +19,6 @@ app.UseSwagger();
 app.MapControllers();
 
 app.Run();
+
+/// <summary>Public so that the test project can host this service and read the document it serves.</summary>
+public partial class Program;

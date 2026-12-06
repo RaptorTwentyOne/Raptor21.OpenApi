@@ -68,8 +68,13 @@ public sealed class ApiGenericsEnvelopeOperationFilter : IOperationFilter
                 if (!response.Content.TryGetValue(mediaType, out var media))
                     continue;
 
+                // Swashbuckle writes concrete media types. A reference to a shared media type is not ours to
+                // rewrite, and its schema cannot be set through the interface.
+                if (media is not OpenApiMediaType concrete)
+                    continue;
+
                 var enveloped = envelope.OpenGenericType.MakeGenericType(payload);
-                media.Schema = context.SchemaGenerator.GenerateSchema(enveloped, context.SchemaRepository);
+                concrete.Schema = context.SchemaGenerator.GenerateSchema(enveloped, context.SchemaRepository);
             }
         }
     }
